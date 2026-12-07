@@ -3,23 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="A simple browser sketch pad for pixel-style drawings.">
+  <meta name="description" content="A browser-based pixel sketching tool.">
   <title>Pixel Sketch</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.2/css/all.min.css">
   <script src="javascript.js" defer></script>
 </head>
 <body>
   <h1>Pixel Sketch</h1>
   <main id="container">
     <aside id="configs" aria-label="Drawing tools">
-      <input id="colorSelector" type="color" value="#08a966" aria-label="Choose a drawing colour">
-      <button id="draw" class="tool currentMode" type="button">Draw</button>
-      <button id="eraser" class="tool" type="button">Eraser</button>
-      <button id="clear" class="tool" type="button">Clear</button>
+      <input id="colorSelector" type="color" value="#000000" aria-label="Choose a colour">
+      <button id="draw" class="icon-tool currentMode" type="button" aria-label="Draw"><i class="fa-solid fa-pen-to-square fa-3x"></i></button>
+      <button id="eraser" class="icon-tool" type="button" aria-label="Eraser"><i class="fa-solid fa-eraser fa-3x"></i></button>
+      <button id="rainbow" class="icon-tool rainbow" type="button" aria-label="Rainbow"><i class="fa-solid fa-rainbow fa-3x"></i></button>
+      <button id="clear" class="icon-tool" type="button" aria-label="Clear grid"><i class="fa-solid fa-rectangle-xmark fa-3x"></i></button>
     </aside>
     <section id="grid-container">
       <div id="grid" aria-label="Drawing grid"></div>
-      <p id="sizeValue">16 x 16</p>
+      <p id="sizeValue">24 x 24</p>
+      <input id="sizeSlider" type="range" min="2" max="64" value="24" aria-label="Grid size">
     </section>
   </main>
 </body>

@@ -1,58 +1,72 @@
 const grid = document.querySelector('#grid');
-const colorSelector = document.querySelector('#colorSelector');
-const drawButton = document.querySelector('#draw');
-const eraserButton = document.querySelector('#eraser');
-const clearButton = document.querySelector('#clear');
+const sizeSlider = document.querySelector('#sizeSlider');
 const sizeValue = document.querySelector('#sizeValue');
+const colorSelector = document.querySelector('#colorSelector');
+const tools = {
+  draw: document.querySelector('#draw'),
+  erase: document.querySelector('#eraser'),
+  rainbow: document.querySelector('#rainbow')
+};
 
-let gridSize = 16;
-let selectedColor = colorSelector.value;
-let activeTool = 'draw';
-let pointerDown = false;
+let gridSize = Number(sizeSlider.value);
+let color = colorSelector.value;
+let mode = 'draw';
+let isDrawing = false;
 
 function createGrid() {
-  grid.innerHTML = '';
+  grid.replaceChildren();
   grid.style.gridTemplateColumns = `repeat(${gridSize}, 1fr)`;
   grid.style.gridTemplateRows = `repeat(${gridSize}, 1fr)`;
 
-  for (let i = 0; i < gridSize * gridSize; i += 1) {
+  const fragment = document.createDocumentFragment();
+  for (let i = 0; i < gridSize ** 2; i += 1) {
     const cell = document.createElement('div');
     cell.className = 'cell';
-    cell.addEventListener('pointerdown', paintCell);
-    cell.addEventListener('pointerenter', paintWhileDragging);
-    grid.appendChild(cell);
+    cell.addEventListener('pointerdown', (event) => {
+      isDrawing = true;
+      paint(event.currentTarget);
+    });
+    cell.addEventListener('pointerenter', (event) => {
+      if (isDrawing) paint(event.currentTarget);
+    });
+    fragment.appendChild(cell);
   }
-}
-
-function paintCell(event) {
-  event.preventDefault();
-  pointerDown = true;
-  paint(event.currentTarget);
-}
-
-function paintWhileDragging(event) {
-  if (pointerDown) paint(event.currentTarget);
+  grid.appendChild(fragment);
 }
 
 function paint(cell) {
-  // Erasing is just painting with the grid's original white colour for now.
-  cell.style.backgroundColor = activeTool === 'erase' ? '#ffffff' : selectedColor;
+  if (mode === 'erase') {
+    cell.style.backgroundColor = '#ffffff';
+  } else if (mode === 'rainbow') {
+    // Pick a fresh hue for every square to keep the effect lively.
+    cell.style.backgroundColor = `hsl(${Math.floor(Math.random() * 360)}, 100%, 50%)`;
+  } else {
+    cell.style.backgroundColor = color;
+  }
 }
 
-function selectTool(tool) {
-  activeTool = tool;
-  drawButton.classList.toggle('currentMode', tool === 'draw');
-  eraserButton.classList.toggle('currentMode', tool === 'erase');
+function setMode(nextMode) {
+  mode = nextMode;
+  Object.entries(tools).forEach(([name, button]) => {
+    button.classList.toggle('currentMode', name === mode);
+  });
 }
 
 colorSelector.addEventListener('input', (event) => {
-  selectedColor = event.target.value;
-  selectTool('draw');
+  color = event.target.value;
+  setMode('draw');
 });
 
-drawButton.addEventListener('click', () => selectTool('draw'));
-eraserButton.addEventListener('click', () => selectTool('erase'));
-clearButton.addEventListener('click', () => createGrid());
+tools.draw.addEventListener('click', () => setMode('draw'));
+tools.erase.addEventListener('click', () => setMode('erase'));
+tools.rainbow.addEventListener('click', () => setMode('rainbow'));
 
-document.addEventListener('pointerup', () => { pointerDown = false; });
+sizeSlider.addEventListener('input', (event) => {
+  gridSize = Number(event.target.value);
+  sizeValue.textContent = `${gridSize} x ${gridSize}`;
+  createGrid();
+});
+
+document.querySelector('#clear').addEventListener('click', createGrid);
+document.addEventListener('pointerup', () => { isDrawing = false; });
 createGrid();

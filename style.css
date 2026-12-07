@@ -1,27 +1,26 @@
 * { box-sizing: border-box; }
 
 body {
-  margin: 0;
-  min-height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
+  min-height: 100vh;
+  margin: 0;
   background: #9adfc7;
-  color: #174b38;
-  font-family: Arial, sans-serif;
+  font-family: Roboto, Arial, sans-serif;
 }
 
 h1 {
-  margin: 24px 0 32px;
+  margin: 20px auto 30px;
   color: #08a966;
-  font-size: clamp(38px, 6vw, 56px);
+  font-size: clamp(40px, 6vw, 60px);
 }
 
 #container {
   display: flex;
-  align-items: flex-start;
   justify-content: center;
-  gap: 32px;
+  align-items: flex-start;
+  gap: 34px;
   width: min(900px, 96vw);
 }
 
@@ -29,33 +28,37 @@ h1 {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
+  gap: 18px;
   padding-top: 8px;
 }
 
-#colorSelector {
-  width: 64px;
-  height: 64px;
+.icon-tool {
+  padding: 4px;
   border: 0;
+  background: transparent;
+  color: #08a966;
+  cursor: pointer;
+  transition: transform .12s ease;
+}
+
+.icon-tool:hover { transform: scale(1.12); }
+.icon-tool.currentMode { transform: scale(1.2); }
+#eraser { color: #e57487; }
+#clear { color: #c33535; }
+.rainbow {
+  color: transparent;
+  background: linear-gradient(#c9213f, #df5a73, #e77245, #ebd164, #69d366, #7095e9, #926bc5);
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
+#colorSelector {
+  width: 68px;
+  height: 68px;
   padding: 0;
+  border: 0;
   background: transparent;
   cursor: pointer;
-}
-
-.tool {
-  min-width: 92px;
-  padding: 10px 14px;
-  border: 2px solid #08a966;
-  border-radius: 8px;
-  background: white;
-  color: #087849;
-  font: inherit;
-  cursor: pointer;
-}
-
-.tool:hover, .tool.currentMode {
-  background: #08a966;
-  color: white;
 }
 
 #grid {
@@ -63,17 +66,16 @@ h1 {
   aspect-ratio: 1;
   display: grid;
   background: white;
-  border: 1px solid #ddd;
   box-shadow: 0 8px 24px #145b3d22;
 }
 
-.cell {
-  background: white;
-  border: 1px solid #f1f1f1;
-}
+.cell { border: 1px solid #f3f3f3; background: white; }
 
 #sizeValue {
   margin: 10px 0;
+  color: white;
+  font-size: 18px;
   text-align: center;
-  font-weight: bold;
 }
+
+#sizeSlider { width: 100%; accent-color: #08a966; }
