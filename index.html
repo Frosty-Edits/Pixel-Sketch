@@ -1,33 +1,35 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="An in-browser sketching tool with colour, shading and grid controls.">
-  <title>Pixel Sketch</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.2/css/all.min.css">
-  <script src="javascript.js" defer></script>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta description="An in-browser sketching tool that allows you to use different colors and thicknesses to express your artsy side freely!">
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.2/css/all.min.css">
+    <script src="./javascript.js" defer></script>
+    <title>Pixel Sketch</title>
 </head>
 <body>
-  <h1>Pixel Sketch</h1>
-  <main id="container">
-    <aside id="configs" aria-label="Drawing tools">
-      <input id="colorSelector" type="color" value="#000000" aria-label="Choose a colour">
-      <button id="draw" class="icon-tool currentMode" type="button" aria-label="Draw"><i class="fa-solid fa-pen-to-square fa-3x"></i></button>
-      <button id="eraser" class="icon-tool" type="button" aria-label="Eraser"><i class="fa-solid fa-eraser fa-3x"></i></button>
-      <div id="shade">
-        <button id="lighten" class="icon-tool" type="button" aria-label="Lighten"><i class="fa-solid fa-sun fa-2x"></i></button>
-        <button id="darken" class="icon-tool" type="button" aria-label="Darken"><i class="fa-solid fa-moon fa-2x"></i></button>
-      </div>
-      <button id="rainbow" class="icon-tool rainbow" type="button" aria-label="Rainbow"><i class="fa-solid fa-rainbow fa-3x"></i></button>
-      <button id="clear" class="icon-tool" type="button" aria-label="Clear"><i class="fa-solid fa-rectangle-xmark fa-3x"></i></button>
-    </aside>
-    <section id="grid-container">
-      <div id="grid" aria-label="Drawing grid"></div>
-      <p id="sizeValue">33 x 33</p>
-      <input id="sizeSlider" type="range" min="2" max="64" value="33" aria-label="Grid size">
-    </section>
-  </main>
+    <h1>Pixel Sketch</h1>
+    <div id="container">
+        <div id="configs">
+            <input id="colorSelector" type="color" value="#000000">
+            <i id="draw" class="fa-solid fa-pen-to-square fa-4x"></i>
+            <i id="eraser" class="fa-solid fa-eraser fa-4x"></i>
+            <div id="shade">
+                <i id="lighten" class="fa-solid fa-sun fa-3x"></i>
+                <i id="darken" class="fa-solid fa-moon fa-3x"></i>
+            </div>
+            <i id="rainbow" class="fa-solid fa-rainbow fa-4x rainbow"></i>
+            <i id="clear" class="fa-solid fa-rectangle-xmark fa-4x"></i>
+        </div>
+        <div id="grid-container">
+            <div id="grid"></div>
+            <div id="sizeValue" class="size-value">33 x 33</div>
+            <input id="sizeSlider" type="range" value="33" min="2" max="64" />
+        </div>
+    </div>
+
 </body>
 </html>
