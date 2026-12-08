@@ -3,25 +3,25 @@
 body {
   display: flex;
   flex-direction: column;
-  align-items: center;
   min-height: 100vh;
   margin: 0;
-  background: #9adfc7;
-  font-family: Roboto, Arial, sans-serif;
+  background: #9adfc7ed;
+  font-family: Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', sans-serif;
 }
 
 h1 {
-  margin: 20px auto 30px;
+  margin: 20px auto;
   color: #08a966;
   font-size: clamp(40px, 6vw, 60px);
+  text-align: center;
 }
 
 #container {
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  gap: 34px;
-  width: min(900px, 96vw);
+  gap: 28px;
+  width: 100%;
 }
 
 #configs {
@@ -29,53 +29,70 @@ h1 {
   flex-direction: column;
   align-items: center;
   gap: 18px;
-  padding-top: 8px;
+  margin-top: 40px;
 }
 
 .icon-tool {
-  padding: 4px;
+  padding: 3px;
   border: 0;
   background: transparent;
   color: #08a966;
   cursor: pointer;
   transition: transform .12s ease;
 }
-
 .icon-tool:hover { transform: scale(1.12); }
-.icon-tool.currentMode { transform: scale(1.2); }
+.icon-tool.currentMode { transform: scale(1.22); }
 #eraser { color: #e57487; }
+#lighten { color: #ffc400; }
+#darken { color: #eeeeee; }
 #clear { color: #c33535; }
+#shade { display: flex; gap: 10px; }
+
 .rainbow {
   color: transparent;
-  background: linear-gradient(#c9213f, #df5a73, #e77245, #ebd164, #69d366, #7095e9, #926bc5);
+  background-image: linear-gradient(to bottom, #c9213f, #df5a73, #e77245, #ebd164, #69d366, #7095e9, #926bc5);
   background-clip: text;
   -webkit-background-clip: text;
 }
 
 #colorSelector {
-  width: 68px;
-  height: 68px;
-  padding: 0;
+  width: 72px;
+  height: 72px;
   border: 0;
   background: transparent;
   cursor: pointer;
 }
 
 #grid {
-  width: min(600px, 76vw);
+  width: min(600px, 75vw);
   aspect-ratio: 1;
   display: grid;
   background: white;
-  box-shadow: 0 8px 24px #145b3d22;
 }
 
-.cell { border: 1px solid #f3f3f3; background: white; }
+.cell { border: 1px solid #f4f4f4; }
 
 #sizeValue {
-  margin: 10px 0;
+  width: 100px;
+  margin: 10px auto 5px;
+  padding: 6px;
+  border-radius: 5px;
+  background: #08a966;
   color: white;
-  font-size: 18px;
   text-align: center;
+  font-size: 18px;
 }
 
-#sizeSlider { width: 100%; accent-color: #08a966; }
+#sizeSlider { width: min(600px, 75vw); accent-color: #08a966; }
+
+button:focus-visible, input:focus-visible {
+  outline: 3px solid #053a5f;
+  outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+  #container { flex-direction: column; align-items: center; gap: 14px; }
+  #configs { flex-direction: row; flex-wrap: wrap; justify-content: center; margin: 0; }
+  #grid { width: min(88vw, 600px); }
+  #sizeSlider { width: min(88vw, 600px); }
+}
